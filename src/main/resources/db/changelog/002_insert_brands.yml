@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002_insert_brands
+      author: vin
+      changes:
+        - loadData:
+            tableName: brands
+            separator: ","
+            columns:
+              - column:
+                  name: brand_name
+                  type: STRING
+            file: db/data/002_insert_brands.csv
