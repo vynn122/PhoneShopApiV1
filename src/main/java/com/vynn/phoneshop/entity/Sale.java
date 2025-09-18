@@ -21,4 +21,11 @@ public class Sale {
 	@Column(name = "sold_date")
 	private LocalDateTime soldDate;
 	
+	
+	//private Boolean status;
+	@Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
+	private Boolean status = true;
+
+	
+	
 }

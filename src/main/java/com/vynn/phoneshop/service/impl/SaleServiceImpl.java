@@ -14,6 +14,7 @@ import com.vynn.phoneshop.entity.Product;
 import com.vynn.phoneshop.entity.Sale;
 import com.vynn.phoneshop.entity.SaleDetail;
 import com.vynn.phoneshop.exception.ApiException;
+import com.vynn.phoneshop.exception.NotFoundException;
 import com.vynn.phoneshop.repository.ProductRepository;
 import com.vynn.phoneshop.repository.SaleDetailRepository;
 import com.vynn.phoneshop.repository.SaleRepository;
@@ -125,6 +126,34 @@ public class SaleServiceImpl implements SaleService {
 				throw new ApiException(HttpStatus.BAD_REQUEST, "Product [%s] is not enough in stock".formatted(product.getName()));
 			}
 		});
+	}
+	@Override
+	public void cancleSale(Long saleId) {
+		// update sale status
+		Sale sale = getById(saleId);
+		sale.setStatus(false);
+		saleRepository.save(sale);
+		
+		// update stock
+		List<SaleDetail> saleDetails = saleDetailRepository.findBySaleId(saleId);
+		List<Long> productIds = saleDetails.stream().map(sd -> sd.getProduct().getId()).toList();
+		
+		List<Product> products = productRepository.findAllById(productIds);
+		Map<Long, Product> productMap = products.stream()
+				.collect(Collectors.toMap(Product::getId, Function.identity()));
+		saleDetails.forEach(sd->{
+			Product product = productMap.get(sd.getProduct().getId());
+			product.setAvailableUnit(product.getAvailableUnit() + sd.getUnit());
+			productRepository.save(product);
+		});
+
+	}
+	
+	
+	@Override
+	public Sale getById(Long saleId) {
+		
+		return saleRepository.findById(saleId).orElseThrow(() -> new NotFoundException("sale", saleId));
 	}
 
 }

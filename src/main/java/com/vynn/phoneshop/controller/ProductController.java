@@ -1,6 +1,7 @@
 package com.vynn.phoneshop.controller;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -52,7 +53,8 @@ public class ProductController {
 	
 	@PostMapping("uploadProduct")
 	public ResponseEntity<?> uploadProduct(@RequestParam("file") MultipartFile file){
-		return null;
+		Map<Integer, String> errorMap = productService.uploadProduct(file);
+		return ResponseEntity.ok(errorMap);
 	}
 	
 

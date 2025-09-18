@@ -1,9 +1,13 @@
 package com.vynn.phoneshop.controller;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,6 +32,14 @@ public class SaleController {
 		return ResponseEntity.ok().build();
 	}
 	
+	@PutMapping("{saleId}/cancle")
+	private ResponseEntity<?> cancleSale(@PathVariable Long saleId){
+		saleService.cancleSale(saleId);
+		 Map<String, String> response = new HashMap<>();
+		    response.put("message", "Cancel Successful");
+
+		    return ResponseEntity.ok(response);
+	}
 	
 	
 
